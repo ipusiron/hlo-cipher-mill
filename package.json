@@ -1,0 +1,13 @@
+{
+  "name": "hlo-cipher-mill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A hand-cranked 3D paper tape model for exploring five-bit XOR.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.cjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

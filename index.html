@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title data-i18n="title">HLO Cipher Mill｜手回し式紙テープ暗号機｜Hacking Lab Online</title>
+  <meta name="description" content="段ボールの3D暗号機を回し、紙テープの穴と鍵ピンを比べてXORの仕組みを試せます。ピンを1本変え、二進数と文字がどう変わるかを追い、出力テープを同じ鍵で復号できます。">
+  <link rel="canonical" href="https://ipusiron.github.io/hlo-cipher-mill/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HLO Cipher Mill｜手回し式紙テープ暗号機｜Hacking Lab Online">
+  <meta property="og:description" content="段ボールの3D暗号機を回し、紙テープの穴と鍵ピンを比べてXORの仕組みを試せます。ピンを1本変え、二進数と文字がどう変わるかを追い、出力テープを同じ鍵で復号できます。">
+  <meta property="og:url" content="https://ipusiron.github.io/hlo-cipher-mill/">
+  <meta property="og:image" content="https://ipusiron.github.io/hlo-cipher-mill/assets/screenshot.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="段ボールの手回し暗号機と、紙の穴とピンからAがSに変わる5ビットの計算">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="messages.js"></script>
+  <script defer src="machine.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="toolbar">
+        <a class="name" data-hub href="https://hackinglab.online/?lang=ja"
+          target="_blank" rel="noopener noreferrer" tabindex="0" aria-describedby="siteTab"><span class="brand" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></span>HACKING LAB ONLINE</a>
+        <div class="tools"><span class="small" data-i18n="badge"></span>
+          <div class="modes" role="group" data-label="display">
+            <button type="button" id="modelMode" aria-pressed="true" data-i18n="machineMode"></button>
+            <button type="button" id="paperMode" aria-pressed="false" data-i18n="paperMode"></button>
+          </div>
+          <button id="language" type="button" data-lang="en">EN</button></div></div>
+      <div class="title">
+        <h1><span class="mill" lang="en"><span>HLO</span> Cipher Mill</span> <span id="displayTitle" data-i18n="name">手回し式紙テープ暗号機</span></h1>
+        <p id="question"></p>
+        <p id="stripHint" data-i18n="stripHint"></p>
+        <button id="configure" type="button" aria-haspopup="dialog">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.8">
+        <path d="M1 5h4m5 0h9M1 15h9m5 0h4"/><circle cx="7.5" cy="5" r="2.5"/><circle cx="12.5" cy="15" r="2.5"/></svg>
+        <span data-i18n="configure"></span></button></div>
+    </header>
+    <dialog id="setup" aria-labelledby="setupTitle">
+      <form id="program" method="dialog" autocomplete="off" novalidate>
+        <h2 id="setupTitle" data-i18n="config"></h2>
+        <fieldset><legend class="sr" data-i18n="operation"></legend>
+          <label><input type="radio" name="op" value="enc" checked><span data-i18n="encrypt"></span></label>
+          <label><input type="radio" name="op" value="dec"><span data-i18n="decrypt"></span></label>
+          <label><input type="radio" name="op" value="round"><span data-i18n="round"></span></label>
+        </fieldset>
+        <p id="modeHint"></p>
+        <div class="entry pick" id="presetRow">
+          <label for="preset" data-i18n="presetLabel"></label>
+          <select id="preset" aria-controls="message">
+            <option value="" data-i18n="customText"></option>
+            <option value="AAAAAAAAA" data-i18n="repeatedText"></option>
+            <option value="TURN LEFT" data-i18n="directionText"></option>
+            <option value="MEET AT TEN" data-i18n="meetingText"></option>
+          </select>
+        </div>
+        <div class="entry"><label id="messageLabel" for="message"></label><span class="caseSample" aria-hidden="true">abc → ABC</span><span id="length"></span></div>
+        <input id="message" type="text" dir="ltr" spellcheck="false" autocorrect="off" autocapitalize="characters" aria-describedby="caseHint alphabetHint problem">
+        <p id="caseHint" data-i18n="caseHint"></p>
+        <p id="alphabetHint" data-i18n="alphabetHint"></p>
+        <div class="entry pick">
+          <label for="keyPreset" data-i18n="keyPresetLabel"></label>
+          <select id="keyPreset" aria-controls="secret drumPreview">
+            <option value="" data-i18n="customText"></option>
+            <option value="RDBTSHUX" data-i18n="defaultKey"></option>
+            <option value="CCCCCCCC" data-i18n="repeatedKey"></option>
+            <option value="MIDNIGHT" data-i18n="wordKey"></option>
+            <option value="KEY" data-i18n="shortKey"></option>
+            <option value="random" data-i18n="randomKey"></option>
+          </select>
+          <button id="renewKey" type="button" hidden data-i18n="renewKey" aria-controls="secret drumPreview"></button>
+        </div>
+        <div class="entry"><label for="secret" data-i18n="keyTitle"></label><span class="caseSample" aria-hidden="true">key → KEY</span><span id="keyLength"></span></div>
+        <input id="secret" type="text" dir="ltr" spellcheck="false" autocorrect="off" autocapitalize="characters" aria-describedby="caseHint alphabetHint keyHint drumPreview problem">
+        <div id="drumPreview"></div>
+        <p id="keyHint" data-i18n="keyHint"></p>
+        <p id="problem" role="alert"></p>
+        <div class="tabs">
+          <button type="button" id="cancel" data-i18n="cancel"></button>
+          <button type="submit" class="main" id="load" data-i18n="load"></button></div>
+      </form>
+    </dialog>
+    <noscript>この模型を動かすにはJavaScriptを有効にしてください。<br>Enable JavaScript to operate this model.</noscript>
+    <main>
+      <section class="box">
+        <div id="machineView">
+          <div class="machine">
+            <canvas id="machine3d" width="888" height="600" tabindex="0" role="group" data-label="modelName" aria-describedby="viewHow viewState keyHelp" data-i18n="alt"></canvas>
+            <p class="viewhint" id="viewHow"><strong id="guide"></strong><span id="detail"></span></p>
+          </div>
+          <div role="group" data-label="views" class="viewbar">
+            <button data-view="front" aria-pressed="false" data-i18n="front"></button>
+            <button data-view="angle" aria-pressed="true" data-i18n="angle"></button>
+            <button data-view="right" aria-pressed="false" data-i18n="right"></button>
+            <button data-view="back" aria-pressed="false" data-i18n="back"></button>
+            <span id="viewState"></span>
+          </div>
+          <div id="steps"><b data-i18n="feed"></b><b data-i18n="compare"></b><b data-i18n="punch"></b></div>
+        </div>
+        <section id="strips" hidden>
+          <div class="reels" id="reels">
+            <table data-label="tapeTitle">
+              <colgroup><col class="symbol"><col><col class="index"><col><col class="symbol"></colgroup>
+              <thead><tr>
+              <th scope="col"><span class="sr" data-i18n="inputChar"></span></th>
+              <th scope="col"><span data-i18n="input"></span>
+              <div class="weights" aria-hidden="true"></div></th>
+              <th scope="col"><span class="sr" data-i18n="rowNumber"></span></th>
+              <th scope="col" class="out-title"><span data-i18n="output"></span>
+              <div class="weights" aria-hidden="true"></div></th>
+              <th scope="col"><span class="sr" data-i18n="outputChar"></span></th>
+              </tr></thead>
+              <tbody id="stripRows"></tbody>
+            </table>
+          </div>
+          <div class="strip-foot">
+            <label><input id="showLetters" type="checkbox" checked><span data-i18n="showLetters"></span></label>
+            <p id="paperKey"></p>
+          </div>
+        </section>
+        <div class="controls">
+          <button id="next" class="main"><span class="turn" aria-hidden="true">↻</span><span id="nextText"></span></button>
+          <button id="auto"></button>
+          <button id="first" data-i18n="first"></button>
+          <button id="sound" type="button" aria-pressed="true" data-label="sound">
+          <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="waves" d="M15.5 9a5 5 0 0 1 0 6M18.5 6a9 9 0 0 1 0 12"/>
+          <path class="quiet" d="M16 10l5 5m0-5-5 5"/>
+          </svg><span class="soundLabel" aria-hidden="true" data-i18n="soundLabel"></span>
+          <span id="soundState" aria-hidden="true"></span></button></div>
+      </section>
+      <section id="mathView" class="box">
+        <div class="head watch"><span id="number"></span><small id="direction"></small></div>
+        <div class="tape">
+          <p id="tapeHint" data-i18n="tapes"></p>
+          <div id="tape"></div>
+          <p id="symbolHint" hidden></p></div>
+        <div class="pad" id="mathPad">
+          <p class="eq" data-i18n="rule"><strong></strong></p>
+          <div id="grid" class="grid"></div>
+          <p class="hint" data-i18n="pinHint"></p>
+          <section id="readout" aria-labelledby="readTitle">
+            <h2 id="readTitle" data-i18n="readRow"></h2>
+            <table aria-labelledby="readTitle">
+              <tbody>
+              <tr id="holeCalc"><th scope="row" data-i18n="hole"></th></tr>
+              <tr id="pinCalc"><th scope="row" data-i18n="pin"></th></tr>
+              <tr id="outCalc"><th scope="row" data-i18n="output"></th></tr>
+              </tbody>
+            </table>
+            <div id="explain"></div>
+          </section>
+          <div id="tasks">
+            <div class="tabs">
+              <button id="finish" class="filled" data-i18n="finish"></button>
+              <button id="swap" class="filled" hidden></button>
+              <button id="reset" data-i18n="reset"></button>
+            </div>
+            <section id="receipt" hidden>
+              <p id="verdict" role="status"></p>
+              <div id="comparison">
+                <div id="prior"><b data-i18n="original"></b><span id="was"></span></div>
+                <div><b id="resultLabel"></b><span id="result"></span></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <span role="status" id="speech" class="sr"></span>
+    <footer>
+      <div class="box" id="lessons">
+        <details id="xor" open>
+          <summary data-i18n="lesson"></summary>
+          <div class="lesson">
+            <p data-i18n="xorIntro"><strong></strong></p>
+            <div class="xor-pair">
+              <table class="truth">
+                <caption data-i18n="truth"></caption>
+                <thead><tr><th scope="col" data-i18n="hole"></th><th scope="col" data-i18n="pin"></th><th scope="col" data-i18n="output"></th><th scope="col" data-i18n="action"></th></tr></thead>
+                <tbody>
+                <tr><td>0</td><td>0</td><td>0</td><td data-i18n="noPunch"></td></tr>
+                <tr><td>0</td><td>1</td><td>1</td><td data-i18n="yesPunch"></td></tr>
+                <tr><td>1</td><td>0</td><td>1</td><td data-i18n="yesPunch"></td></tr>
+                <tr><td>1</td><td>1</td><td>0</td><td data-i18n="noPunch"></td></tr>
+                </tbody>
+              </table>
+              <section class="worked" aria-labelledby="xor-title">
+                <h2 id="xor-title"></h2>
+                <div id="xor-example">
+                  <div class="calc"><span id="xor-forward"></span><b id="xor-expr"></b></div>
+                  <div class="calc"><span id="xor-again"></span><b id="xor-inverse"></b></div>
+                </div>
+                <p data-i18n="xorKey"></p>
+              </section>
+            </div>
+            <p class="try-xor" data-i18n="try"><b></b></p>
+            <nav data-label="xorTools">
+              <div class="watch"><h2 data-i18n="related"></h2><span class="hint" id="new-tab" data-i18n="newTab"></span></div>
+              <p class="contrast" data-i18n="otpIntro"></p>
+              <div class="related">
+                <a href="https://ipusiron.github.io/otp-animation/?lang=ja"
+                  target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><b data-i18n="otp">XORを1ビットずつ試す</b><span>Day029 · OTP Animation</span><small data-i18n="otpTab"></small></a>
+                <a href="https://ipusiron.github.io/perceptron-otp-visualizer/?lang=ja"
+                  target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><b data-i18n="neural">神経回路でXORを作る</b><span>Day057 · Perceptron OTP Visualizer</span><small data-i18n="neuralTab"></small></a>
+                <a href="https://ipusiron.github.io/sixteen-gate-lattice/?lang=ja&amp;sel=xor,or#diagram"
+                  target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><b data-i18n="gates">XORとORを比べる</b><span>Day130 · Sixteen Gate Lattice</span><small data-i18n="gatesHint"></small></a>
+              </div>
+            </nav>
+          </div>
+        </details>
+        <details><summary data-i18n="alphabet"></summary>
+          <p data-i18n="weights"></p>
+          <p data-i18n="symbols"></p>
+          <div class="mapping" id="mapping"></div></details>
+        <details><summary data-i18n="controlHelp"></summary>
+          <p data-i18n="pointerHelp"></p>
+          <p id="keyHelp" data-i18n="keyHelp"></p>
+        </details>
+        <details><summary data-i18n="oneTurn"></summary>
+          <ol><li data-i18n="feedHelp"><b></b></li>
+            <li data-i18n="readHelp"><b></b></li>
+            <li data-i18n="compareHelp"><b></b></li>
+            <li data-i18n="checkHelp"><b></b></li></ol>
+          <p data-i18n="millName"></p>
+          <p data-i18n="routeHelp"></p>
+          <p data-i18n="flapHelp"></p>
+          <p data-i18n="example"></p></details>
+        <details><summary data-i18n="limits"></summary>
+          <p data-i18n="changeKey"></p>
+          <p data-i18n="modelLimits"></p></details>
+      </div>
+      <div class="foot">
+        <div class="footMeta"><span data-i18n="credit"></span><span data-i18n="spec"></span></div>
+        <nav class="siteLinks" data-label="projectLinks">
+          <a data-hub href="https://hackinglab.online/?lang=ja"
+            target="_blank" rel="noopener noreferrer" data-i18n="hubLink" tabindex="0" aria-describedby="siteTab">ハッキング・ラボ・オンライン</a>
+          <a id="githubLink" href="https://github.com/ipusiron"
+            target="_blank" rel="noopener noreferrer" data-i18n="authorGitHub" tabindex="0" aria-describedby="siteTab">作者のGitHub（ipusiron）</a>
+        </nav>
+        <span class="sr" id="siteTab" data-i18n="newTab"></span>
+      </div>
+  </footer></div>
+</body>
+</html>
