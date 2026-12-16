@@ -2,6 +2,12 @@ English · [日本語](README.md)
 
 # HLO Cipher Mill - Explore XOR and decryption with a hand-cranked paper tape cipher machine
 
+![GitHub Repo stars](https://img.shields.io/github/stars/ipusiron/hlo-cipher-mill?style=social)
+![GitHub forks](https://img.shields.io/github/forks/ipusiron/hlo-cipher-mill?style=social)
+![GitHub last commit](https://img.shields.io/github/last-commit/ipusiron/hlo-cipher-mill)
+![GitHub license](https://img.shields.io/github/license/ipusiron/hlo-cipher-mill)
+[![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-blue?logo=github)](https://ipusiron.github.io/hlo-cipher-mill/?lang=en)
+
 **Day137 - 200 Security Tools with Generative AI**
 
 Feed nine copies of A into the machine. Why does the ninth output match the first?
@@ -13,9 +19,9 @@ The model number on the front plate, HLO-137, marks Day 137 of the series. [See 
 
 ## 🌐 Demo
 
-[Open HLO Cipher Mill](index.html?lang=en) · [Watch the walkthrough with sound](assets/en/hand-crank.mp4)
+[Open HLO Cipher Mill](https://ipusiron.github.io/hlo-cipher-mill/?lang=en) · [Watch the walkthrough with sound](https://ipusiron.github.io/hlo-cipher-mill/assets/en/hand-crank.mp4)
 
-Keep the files together and open index.html in your browser.
+To run it locally, extract the [ZIP archive](https://github.com/ipusiron/hlo-cipher-mill/archive/refs/heads/main.zip) and open index.html in a browser.
 Use **EN** or **JA** in the top right to switch languages.
 The machine keeps your pin settings, position on the tape and viewing angle.
 
@@ -25,7 +31,7 @@ The machine keeps your pin settings, position on the tape and viewing angle.
 
 [Mobile layout](assets/en/mobile.png) · [Three views](assets/en/views.png) · [Crank motion from the right](assets/en/crank-motion.png)
 
-[Compare the front and back lettering](assets/en/letterpress.png) · [Watch both split-flap displays at one-third speed](assets/en/split-flap.mp4)
+[Compare the front and back lettering](assets/en/letterpress.png) · [Watch both split-flap displays at one-third speed](https://ipusiron.github.io/hlo-cipher-mill/assets/en/split-flap.mp4)
 
 Both windows clear as the tape advances.
 The input appears in the upper window first. The lower window reveals the output during the punch step.
@@ -106,11 +112,11 @@ Look at the eight gold key positions to see why only the third and sixth charact
 - ␣ represents one space. The dot · marks a pending row. Leading and trailing spaces count in the message and the key.
 - **Finish instantly** skips the animation. If you enter ciphertext without a known original, the machine shows the decoded text without a match verdict.
 
-[Watch a round trip](assets/en/round-trip.mp4) · [Settings](assets/en/setup.png) · [Compare ten characters including a space](assets/en/round-trip.png)
+[Watch a round trip](https://ipusiron.github.io/hlo-cipher-mill/assets/en/round-trip.mp4) · [Settings](assets/en/setup.png) · [Compare ten characters including a space](assets/en/round-trip.png)
 
 ## 🎞️ Compare the two paper tapes
 
-Select **Tapes** at the top to see the [input and output tapes](index.html?lang=en&view=tapes) side by side.
+Select **Tapes** at the top to see the [input and output tapes](https://ipusiron.github.io/hlo-cipher-mill/?lang=en&view=tapes) side by side.
 Each row represents one character.
 The five columns are worth 16, 8, 4, 2 and 1 from left to right. Add the values of the columns with large holes.
 The tiny holes along the edges feed the tape through the machine.
@@ -137,13 +143,13 @@ Even a [single character](assets/en/single-row.png) moves past the output window
 Select **Decrypt output tape** to see the same hole patterns go back into the top slot.
 Choose **Tapes** to compare every row on a long tape.
 
-[Watch the tape go through the machine twice](assets/en/paper-feed.mp4) · [See the fifth row just after punching](assets/en/paper-feed.png)
+[Watch the tape go through the machine twice](https://ipusiron.github.io/hlo-cipher-mill/assets/en/paper-feed.mp4) · [See the fifth row just after punching](assets/en/paper-feed.png)
 
 ## 🔊 Listen for the punch
 
 As you turn the crank, listen for the rubbing of the shaft and the clicks of the gear teeth.
 The flaps snap into place. The punch makes a heavier clunk as it cuts the paper.
-[Listen to two turns (5 seconds)](assets/punch-or-blank.wav). Only the first has a punch sound.
+[Listen to two turns (5 seconds)](https://ipusiron.github.io/hlo-cipher-mill/assets/punch-or-blank.wav). Only the first has a punch sound.
 
 1. Select **Reset all** and turn the crank once. The second letter is E. One stroke cuts two holes.
 2. In the **Key pin** row, turn off the pin under 4 and turn on the pin under 1. Both the input and the pins now read 00001.
@@ -235,8 +241,7 @@ python -m http.server 8000 --bind 127.0.0.1
 This is Day137 of [200 Security Tools with Generative AI](https://akademeia.info/?page_id=44607).
 The project overview is in Japanese.
 
-The links at the bottom of both the Machine and Tapes views open [Hacking Lab Online](https://hackinglab.online/?lang=en) and [the author’s GitHub profile](https://github.com/ipusiron) in a new tab.
-On GitHub Pages, the GitHub link opens the project repository.
+The footer links open [Hacking Lab Online](https://hackinglab.online/?lang=en) and the [GitHub repository](https://github.com/ipusiron/hlo-cipher-mill) in new tabs. In a local copy, the GitHub link opens [the author’s profile](https://github.com/ipusiron).
 
 The lettering uses local fonts, so it may look slightly different on your device.
 The machine checks the lang parameter in the URL first, then your saved choice, then the browser language.
