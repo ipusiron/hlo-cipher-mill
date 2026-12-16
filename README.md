@@ -33,6 +33,12 @@ hub: false
 
 # HLO Cipher Mill - 手回し式紙テープ暗号機でXORと復号の仕組みを確かめる
 
+![GitHub Repo stars](https://img.shields.io/github/stars/ipusiron/hlo-cipher-mill?style=social)
+![GitHub forks](https://img.shields.io/github/forks/ipusiron/hlo-cipher-mill?style=social)
+![GitHub last commit](https://img.shields.io/github/last-commit/ipusiron/hlo-cipher-mill)
+![GitHub license](https://img.shields.io/github/license/ipusiron/hlo-cipher-mill)
+[![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-blue?logo=github)](https://ipusiron.github.io/hlo-cipher-mill/?lang=ja)
+
 **Day137 - 生成AIで作るセキュリティツール200**
 
 同じAを9回入力すると、なぜ9文字目は1文字目と同じ文字になるのでしょうか？
@@ -44,9 +50,9 @@ HLO Cipher Mill（サイファーミル）は、Hacking Lab Onlineの手回し�
 
 ## 🌐 デモページ
 
-[HLO Cipher Millを開く](index.html?lang=ja) · [音付きの操作動画を見る](assets/ja/hand-crank.mp4)
+[HLO Cipher Millを開く](https://ipusiron.github.io/hlo-cipher-mill/?lang=ja) · [音付きの操作動画を見る](https://ipusiron.github.io/hlo-cipher-mill/assets/ja/hand-crank.mp4)
 
-フォルダーごと保存し、index.htmlをブラウザーで開きます。
+手元で動かす場合は、[ZIPファイル](https://github.com/ipusiron/hlo-cipher-mill/archive/refs/heads/main.zip)を展開し、index.htmlをブラウザーで開きます。
 右上の「EN」で英語に、「JA」で日本語に切り替わります。
 鍵の設定、処理中の文字、模型の向きは変わりません。
 
@@ -56,7 +62,7 @@ HLO Cipher Mill（サイファーミル）は、Hacking Lab Onlineの手回し�
 
 [スマートフォン幅の画面](assets/ja/mobile.png) · [3方向から見た模型](assets/ja/views.png) · [右側面から見たハンドルの動き](assets/ja/crank-motion.png)
 
-[正面と背面の刻印を見比べる](assets/ja/letterpress.png) · [上下の反転式文字盤を1/3倍速で見る](assets/ja/split-flap.mp4)
+[正面と背面の刻印を見比べる](assets/ja/letterpress.png) · [上下の反転式文字盤を1/3倍速で見る](https://ipusiron.github.io/hlo-cipher-mill/assets/ja/split-flap.mp4)
 
 紙を送ると、いったん上下の文字が消えます。
 右上に入力文字がそろい、穴を打つ段階で右下に出力文字が現れます。
@@ -138,11 +144,11 @@ Aから数えて19番目がSです。表の「鍵ピン」で、右端の0を押
 - 「␣」は空白1文字、「·」は未処理です。平文や鍵の先頭と末尾の空白も1文字ずつ数えます。
 - 「一括処理」は回転のアニメーションを省いて最後まで進めます。元の平文が分からない暗号文を直接復号したときは、一致の判定は出ません。
 
-[往復確認の操作動画](assets/ja/round-trip.mp4) · [設定画面](assets/ja/setup.png) · [空白を含む10文字の照合例](assets/ja/round-trip.png)
+[往復確認の操作動画](https://ipusiron.github.io/hlo-cipher-mill/assets/ja/round-trip.mp4) · [設定画面](assets/ja/setup.png) · [空白を含む10文字の照合例](assets/ja/round-trip.png)
 
 ## 🎞️ 2本の紙テープの見比べ方
 
-上部の「紙テープ」を押すと、[入力と出力の紙テープ](index.html?lang=ja&view=tapes)が左右に並びます。
+上部の「紙テープ」を押すと、[入力と出力の紙テープ](https://ipusiron.github.io/hlo-cipher-mill/?lang=ja&view=tapes)が左右に並びます。
 1行が1文字です。
 左から16、8、4、2、1の順に、大きな穴のある列の数を足してください。
 両端の小さな穴は、紙を送るためのものです。
@@ -169,13 +175,13 @@ Homeで斜めの向きに戻り、Enterまたはスペースで1文字進みま�
 「出力テープで復号」を押すと、今度は同じ穴の並びが上の投入口に入ります。
 長いテープの全行を見比べるには「紙テープ」を選びます。
 
-[紙を通して暗号化し、同じテープで復号する動画](assets/ja/paper-feed.mp4) · [5文字目を打ったところ](assets/ja/paper-feed.png)
+[紙を通して暗号化し、同じテープで復号する動画](https://ipusiron.github.io/hlo-cipher-mill/assets/ja/paper-feed.mp4) · [5文字目を打ったところ](assets/ja/paper-feed.png)
 
 ## 🔊 パンチの音を聞き比べる
 
 ハンドルを回すと、軸がこすれる音に歯車がかみ合う音が重なります。
 文字盤の札が止まると「パタッ」、紙に穴が開くと「ガチャン」と鳴ります。
-[2回分の音を聞く（約5秒）](assets/punch-or-blank.wav)と、2回目はパンチの音だけが抜けています。
+[2回分の音を聞く（約5秒）](https://ipusiron.github.io/hlo-cipher-mill/assets/punch-or-blank.wav)と、2回目はパンチの音だけが抜けています。
 
 1. 「初期設定に戻す」を押し、ハンドルを1回回す。2文字目はEになり、1回の打ち抜きで穴が2つ開く。
 2. 表の「鍵ピン」で、重み4のピンを0に、重み1のピンを1に変える。入力とピンがどちらも00001になる。
@@ -266,8 +272,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 「生成AIで作るセキュリティツール200」のDay137です。[プロジェクトの紹介とツール一覧](https://akademeia.info/?page_id=44607)もご覧ください。
 
-「暗号機」と「紙テープ」の画面下部から、[ハッキング・ラボ・オンライン](https://hackinglab.online/?lang=ja)と[作者のGitHub](https://github.com/ipusiron)を別タブで開けます。
-GitHub Pagesで開いた場合は、GitHubへのリンクからこのツールのリポジトリーを開けます。
+画面下部のリンクから、[ハッキング・ラボ・オンライン](https://hackinglab.online/?lang=ja)と[GitHubリポジトリー](https://github.com/ipusiron/hlo-cipher-mill)を別タブで開けます。手元で開いた場合は、GitHubのリンク先が[作者のプロフィール](https://github.com/ipusiron)に変わります。
 
 刻印には端末の書体を使うため、文字の形は環境によって少し変わります。
 言語はURLのlang指定、前回の選択、ブラウザーの言語の順に決まります。

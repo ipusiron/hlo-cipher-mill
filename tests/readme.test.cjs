@@ -65,8 +65,20 @@ for (const [label, doc] of [['ja', ja], ['en', en]]) {
     assert.equal(run('TURN LEFT', 'RDBTSHUX').at(-1), 'F');
   });
 
-  test(label + ' all local links and illustrated examples exist', () => {
-    const paths = [...doc.matchAll(/\]\(([^)]+)\)/g)].map(m => m[1]).filter(s => !s.startsWith('https://'));
+  test(label + ' live demos, local links and illustrated examples point to the right files', () => {
+    const base = 'https://ipusiron.github.io/hlo-cipher-mill/';
+    const links = [...doc.matchAll(/\]\(([^)]+)\)/g)].map(m => m[1]);
+    assert.ok(links.includes(base + '?lang=' + label));
+    assert.ok(links.includes(base + '?lang=' + label + '&view=tapes'));
+    assert.ok(!links.some(link => link.startsWith('index.html?')));
+    const media = links.filter(link => /\.(?:mp4|wav)$/.test(link));
+    assert.equal(media.length, 5);
+    assert.ok(media.every(link => link.startsWith(base + 'assets/')));
+    const paths = links.map(link => {
+      if (!link.startsWith(base)) return link;
+      const rel = link.slice(base.length);
+      return rel.startsWith('?') ? 'index.html' + rel : rel;
+    }).filter(link => !link.startsWith('https://'));
     assert.ok(paths.length >= 30);
     for (const path of paths) {
       assert.doesNotMatch(path, /(^\/|:|\.\.)/);
