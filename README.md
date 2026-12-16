@@ -25,7 +25,7 @@ tags:
   - interactive-learning
 repo_url: "https://github.com/ipusiron/hlo-cipher-mill"
 demo_url: "https://ipusiron.github.io/hlo-cipher-mill/"
-hub: false
+hub: true
 ---
 -->
 
