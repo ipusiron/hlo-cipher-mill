@@ -251,3 +251,5 @@ The machine remembers your language and sound settings on this device if your br
 This model uses a custom five-bit alphabet.
 The key repeats every eight characters. Do not use it to protect real secrets.
 The tape feed and punch mechanisms have not been tested on a physical machine.
+
+[Record your progress on the Day137 card in Hacking Lab Online](https://hackinglab.online/?lang=en#day137).
