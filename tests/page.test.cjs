@@ -90,3 +90,15 @@ test('scripts and styles stay readable', () => {
     lines.forEach((line, i) => assert.ok(line.length <= (path === 'index.html' ? 250 : 160), path + ':' + (i + 1)));
   }
 });
+
+test('preset labels fit a closed select on a 320px screen', () => {
+  // At 320px the key select leaves about 204px for text. "CCCCCCCC · Repeated letter"
+  // (26 characters, 222px) was cut off; 22 characters stay inside in both fonts.
+  const keys = [...html.matchAll(/<option value="[^"]*" data-i18n="(\w+)"/g)].map(m => m[1]);
+  assert.ok(keys.length >= 9);
+  for (const key of keys) {
+    const [ja, en] = messages[key];
+    assert.ok(en.length <= 22, en);
+    assert.ok(ja.length <= 17, ja);
+  }
+});
