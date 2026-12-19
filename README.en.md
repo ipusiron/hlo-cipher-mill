@@ -85,7 +85,7 @@ In **Encrypt** or **Round trip**, choose a [sample above the plaintext field](as
 | Key preset | Eight drum rows | Output for AAAAAAAAA |
 |---|---|---|
 | Default | RDBTSHUX | SECURITYS |
-| Repeated letter | CCCCCCCC | BBBBBBBBB |
+| Same letter | CCCCCCCC | BBBBBBBBB |
 | Code word | MIDNIGHT | LHEOHFIUL |
 | Short key (KEY) | KEYKEYKE | JDXJDXJDJ |
 

@@ -37,7 +37,7 @@ const translations = {
   ],
   keyPresetLabel: ["鍵の例", "Key preset"],
   defaultKey: ["RDBTSHUX　初期設定", "RDBTSHUX · Default"],
-  repeatedKey: ["CCCCCCCC　同じ文字", "CCCCCCCC · Repeated letter"],
+  repeatedKey: ["CCCCCCCC　同じ文字", "CCCCCCCC · Same letter"],
   wordKey: ["MIDNIGHT　合言葉", "MIDNIGHT · Code word"],
   shortKey: ["KEY　短い鍵", "KEY · Short key"],
   randomKey: ["ランダム", "Random"],
