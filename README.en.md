@@ -85,13 +85,13 @@ In **Encrypt** or **Round trip**, choose a [sample above the plaintext field](as
 | Key preset | Eight drum rows | Output for AAAAAAAAA |
 |---|---|---|
 | Default | RDBTSHUX | SECURITYS |
-| Repeated C | CCCCCCCC | BBBBBBBBB |
+| Repeated letter | CCCCCCCC | BBBBBBBBB |
 | Code word | MIDNIGHT | LHEOHFIUL |
 | Short key (KEY) | KEYKEYKE | JDXJDXJDJ |
 
-Select [**Random**](assets/en/random-key.png) for eight random uppercase letters. **New key** generates another set. To decrypt, keep the key you used to encrypt the tape. Even with a random key, the drum returns to row 1 at character 9.
+Select [**Random**](assets/en/random-key.png) for eight random uppercase letters. If you choose another preset and then **Random** again, the same key returns. Only **New key** generates another set. To decrypt, keep the key you used to encrypt the tape. Even with a random key, the drum returns to row 1 at character 9.
 
-You can edit any key. If you typed a key before trying a preset, choose **Custom text** before closing the dialog to restore your draft.
+You can edit any key. If you typed a key before trying a preset, choose **Custom text** before closing the dialog to restore your draft. If the tape was loaded with a random key, **Custom text** keeps that key.
 You can [restore both fields](assets/en/draft-restored.png) even if you typed TURN LEFT and KEY exactly as they appear in the menus.
 
 ### Check the round trip
@@ -106,7 +106,7 @@ Try **Mode, input & key** again. Leave the ciphertext in place and change the ke
 Select **Load tape**, then **Finish instantly**. The result is HEOLO?.
 Look at the eight gold key positions to see why only the third and sixth characters changed.
 
-- Enter 1–64 characters for the message and 1–8 for the key. Use letters, spaces, periods, commas, question marks, exclamation marks and hyphens. When you load the tape, [lowercase letters](assets/en/lowercase.png) in the message and key become uppercase. Decryption keeps them uppercase.
+- Enter 1–64 characters for the message and 1–8 for the key. Use letters, spaces, periods, commas, question marks, exclamation marks and hyphens. When you load the tape, [lowercase letters](assets/en/lowercase.png) in the message and key become uppercase. Full-width letters, spaces and symbols are read as half-width. Decryption keeps them uppercase.
 - [A question mark in the ciphertext](assets/en/question-mark.png) represents the value 29. Keep it in place when decrypting.
 - A short key repeats to fill eight rows. KEY becomes KEYKEYKE, so the ninth character uses K again.
 - ␣ represents one space. The dot · marks a pending row. Leading and trailing spaces count in the message and the key.
@@ -211,6 +211,8 @@ hlo-cipher-mill/                   # Tool root
 ├── tests/                         # Node.js test suite
 │   ├── core.test.cjs              # All five-bit pairs and round trips
 │   ├── page.test.cjs              # Page structure, languages, colors and CSP
+│   ├── ui.test.cjs                # Key drafts, hints, error messages and full-width input
+│   ├── harness.cjs                # Minimal DOM for ui.test.cjs
 │   └── readme.test.cjs            # Examples, links and catalog metadata
 ├── .github/workflows/test.yml     # GitHub Actions test workflow
 ├── .gitattributes                 # Line endings and binary formats

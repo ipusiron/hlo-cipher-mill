@@ -364,9 +364,10 @@ function resultText(i) {
     if (i < key.length)
       return change;
     const row = i % key.length + 1, affected = MillCore.affectedPositions(i, key.length);
-    const positions = affected.length === 2
-      ? affected.join(lang === 'ja' ? '文字目と' : ' and ')
-      : affected.join(lang === 'ja' ? '・' : ', ');
+    // English lists end with "and": 1, 9 and 17.
+    const positions = lang === 'ja'
+      ? affected.join(affected.length === 2 ? '文字目と' : '・')
+      : affected.slice(0, -1).join(', ') + ' and ' + affected.at(-1);
     return change + '\n' + msg('recalculated', { positions, row });
   }
   if (original)
@@ -396,7 +397,7 @@ function labelProgress() {
   showCalculations(i);
   if (i < 0) {
     $('number').textContent = msg('ready');
-    $('explain').textContent = msg(original ? 'checkLoaded' : 'loaded');
+    $('explain').textContent = msg(original ? 'checkLoaded' : $('strips').hidden ? 'loaded' : 'loadedTapes');
     $('speech').textContent = $('explain').textContent;
     showStrips();
     showXor(-1);
@@ -457,7 +458,7 @@ const selected = () => form.elements.namedItem('op').value;
 
 // be compared with a known original, even if the user tries another key.
 const preset = $('preset'), keyPreset = $('keyPreset');
-let drafts, editingCipher, customPlain = '', customKey = '';
+let drafts, editingCipher, customPlain = '', customKey = '', randomKey = '';
 editor.onclose = () => {
   if (editor.open)
     return;
@@ -468,6 +469,7 @@ editor.onclose = () => {
   secret.value = '';
   customPlain = '';
   customKey = '';
+  randomKey = '';
   preset.value = '';
   keyPreset.value = '';
   for (const id of ['messageLabel', 'modeHint', 'problem'])
@@ -490,9 +492,10 @@ function settingsHint() {
     message.value = drafts[Number(decrypt)];
   }
   $('presetRow').hidden = decrypt;
+  // Before Decrypt output tape, the ciphertext is only copied into the box.
   const keep = decrypt && referenceFor(normalize(message.value));
-  $('modeHint').textContent = msg(keep ? 'decKeep' : op + 'Hint');
-  $('length').textContent = Array.from(message.value).length + ' / 64';
+  $('modeHint').textContent = msg(keep ? (decrypting ? 'decKeep' : 'decOutput') : op + 'Hint');
+  $('length').textContent = Array.from(normalize(message.value)).length + ' / 64';
   const random = keyPreset.value === 'random';
   $('renewKey').hidden = !random;
   $('keyHint').textContent = msg(random ? 'randomHint' : 'keyHint');
@@ -526,7 +529,9 @@ $('configure').onclick = () => {
     keyPreset.value = 'random';
   else
     matchKeyPreset();
-  customKey = keyPreset.value ? '' : secret.value;
+  // A loaded random key is also the custom draft, so choosing Custom text keeps it.
+  randomKey = seedIsRandom ? secret.value : '';
+  customKey = keyPreset.value && !seedIsRandom ? '' : secret.value;
   settingsHint();
   $('configure').focus({ preventScroll: true });
   editor.showModal();
@@ -562,12 +567,14 @@ function randomLetters() {
   return text;
 }
 
-// Only an explicit selection or button press generates a new key.
+// Choosing Random again shows the same key. Only New key generates another one.
 
-function chooseKey() {
+function chooseKey(renew) {
   if (keyPreset.value === 'random') {
     try {
-      secret.value = randomLetters();
+      if (renew === true || !randomKey)
+        randomKey = randomLetters();
+      secret.value = randomKey;
     }
     catch {
       if ($('renewKey').hidden)
@@ -580,8 +587,8 @@ function chooseKey() {
     secret.value = keyPreset.value || customKey;
   settingsHint();
 }
-keyPreset.onchange = chooseKey;
-$('renewKey').onclick = chooseKey;
+keyPreset.onchange = () => chooseKey(false);
+$('renewKey').onclick = () => chooseKey(true);
 form.oninput = e => {
   if (e.target === preset || e.target === keyPreset)
     return;
@@ -608,7 +615,7 @@ function readField(field, name, max) {
 form.onsubmit = e => {
   e.preventDefault();
   const op = selected(), decrypt = op === 'dec';
-  const input = readField(message, decrypt ? 'cipher' : 'plain', 64);
+  const input = readField(message, decrypt ? 'cipherField' : 'plainField', 64);
   if (!input)
     return;
   const pattern = readField(secret, 'keyField', 8);
