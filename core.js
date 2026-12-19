@@ -8,7 +8,8 @@ const MillCore = (() => {
   const initial = Object.freeze([18, 4, 2, 20, 19, 8, 21, 24]);
   const bits = n => n.toString(2).padStart(5, '0');
   const letters = values => values.map(n => symbols[n]).join('');
-  const normalize = text => text.replace(/[a-z]/g, c => c.toUpperCase()).replaceAll(' ', '␣');
+  // NFKC turns full-width letters, spaces and symbols from an IME into their ASCII forms.
+  const normalize = text => text.normalize('NFKC').replace(/[a-z]/g, c => c.toUpperCase()).replaceAll(' ', '␣');
   const encode = text => Array.from(normalize(text), ch => symbols.indexOf(ch));
 
   // Retain invalid indices for the editor so it can identify the first bad character.

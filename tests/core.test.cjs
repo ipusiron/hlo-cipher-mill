@@ -19,6 +19,9 @@ test('each printable symbol occupies exactly one distinct row', () => {
   assert.deepEqual(encode(' Aaz.,?!-'), [0, 1, 1, 26, 27, 28, 29, 30, 31]);
   assert.equal(letters(encode(symbols)), symbols);
   assert.equal(normalize(' aB c '), '␣AB␣C␣');
+  // An IME may type full-width forms. They load as the same rows as ASCII input.
+  assert.equal(normalize('ａＢ　ｃ？！－'), 'AB␣C?!-');
+  assert.deepEqual(parse('Ｔ　Ｅ', 8).values, encode('T E'));
 });
 
 test('validation preserves spaces and counts Unicode code points', () => {
